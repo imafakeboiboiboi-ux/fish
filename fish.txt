@@ -14534,3 +14534,583 @@ Disassembled bytecode (35 instructions):
   [0032] L0231  CALL       2   2   2  ; call slot[2] (args: 1, rets: 1)
   [0033] L0227  TGETS      3   2  12  ; .Hit
   [0034] L0234  RET1       3   0   2
+
+Name: net.Receive: fishing:mgstate
+LuaJIT Chunk: @addons/mutiny/lua/fishing/ui/minigame.lua
+Prototypes:   1 (including nested closures)
+
+--- [TARGET FUNCTION #1] (Main Prototype) ---
+Lines in code:  794 - 822 (total 28 lines)
+Arguments:      0 (Vararg: NO)
+Stack size:     11 slots
+Upvalues count: 5
+
+--- RECONSTRUCTED PSEUDOCODE ---
+function()
+    {}.simTime = net.ReadFloat()
+    {}.lineTension = net.ReadFloat()
+    {}.catchProgress = net.ReadFloat()
+    {}.fishPosition = net.ReadFloat()
+    {}.fishVelocity = net.ReadFloat()
+    {}.fishDepth = net.ReadFloat()
+    {}.fishEnergy = net.ReadFloat()
+    {}.pullStrength = net.ReadFloat()
+    {}.zonePhase = net.ReadFloat()
+    {}.speedMod = net.ReadFloat()
+    goto loc_0054
+    {}.pattern = "steady"
+    goto loc_0062
+    goto loc_0063
+    {}.fishDirection = -1
+    goto loc_0071
+    goto loc_0072
+    {}.pullDirection = -1
+    goto loc_0084
+    goto loc_0084
+    goto loc_0085
+    return
+    goto loc_0091
+    if not (0.5 < (CurTime() - activeState.openedAt)) then
+    goto loc_0097
+    goto loc_0098
+    goto loc_0113
+    goto loc_0113
+    if not (net.ReadUInt(R1) == activeState.lastStamp) then
+    goto loc_0113
+    if not (32768 > (net.ReadUInt(R1) - activeState.lastStamp)) then
+    goto loc_0113
+    return
+    goto loc_0126
+    activeState.lastStamp = net.ReadUInt(R1)
+    activeState.acceptedAt = CurTime()
+    return
+end
+
+--- DISASSEMBLER ---
+Upvalue list:
+  UV #0: 'PATTERN_NAMES'   (capture local slot[16398])
+  UV #1: 'activeState'      (capture local slot[16])
+  UV #2: 'activeFrame'      (capture local slot[15])
+  UV #3: 'Reconcile'        (capture local slot[16405])
+  UV #4: 'activeHist'       (capture local slot[17])
+Local variables (4):
+  - 'stamp'           [active in instructions: 0005 -> 0128]
+  - 'pkt'             [active in instructions: 0074 -> 0128]
+  - 'gs'              [active in instructions: 0075 -> 0128]
+  - 'stale'           [active in instructions: 0099 -> 0128]
+Strings and constants KGC (25):
+  [24] "lastStamp"
+  [23] "openedAt"
+  [22] "acceptedAt"
+  [21] "CurTime"
+  [20] "gameOver"
+  [19] "IsValid"
+  [18] "pullDirection"
+  [17] "fishDirection"
+  [16] "ReadBool"
+  [15] "pattern"
+  [14] "steady"
+  [13] "speedMod"
+  [12] "zonePhase"
+  [11] "pullStrength"
+  [10] "fishEnergy"
+  [9] "fishDepth"
+  [8] "fishVelocity"
+  [7] "fishPosition"
+  [6] "catchProgress"
+  [5] "lineTension"
+  [4] "simTime"
+  [3] <table: {...template table}>
+  [2] "ReadFloat"
+  [1] "ReadUInt"
+  [0] "net"
+Numeric constants KNUM (3):
+  [0] 0.5
+  [1] 65536
+  [2] 32768
+
+Disassembled bytecode (127 instructions):
+  [0000] L0794  GGET       0   0   0  ; GetGlobal net
+  [0001] L0795  TGETS      0   0   1  ; .ReadUInt
+  [0002] L0795  KSHORT     2   0  16  ; int: 16
+  [0003] L0795  CALL       0   2   2  ; call slot[0] (args: 1, rets: 1)
+  [0004] L0795  TDUP       1   0   3
+  [0005] L0796  GGET       2   0   0  ; GetGlobal net
+  [0006] L0797  TGETS      2   2   2  ; .ReadFloat
+  [0007] L0797  CALL       2   2   1  ; call slot[2] (args: 0, rets: 1)
+  [0008] L0797  TSETS      2   1   4  ; .simTime
+  [0009] L0797  GGET       2   0   0  ; GetGlobal net
+  [0010] L0798  TGETS      2   2   2  ; .ReadFloat
+  [0011] L0798  CALL       2   2   1  ; call slot[2] (args: 0, rets: 1)
+  [0012] L0798  TSETS      2   1   5  ; .lineTension
+  [0013] L0798  GGET       2   0   0  ; GetGlobal net
+  [0014] L0799  TGETS      2   2   2  ; .ReadFloat
+  [0015] L0799  CALL       2   2   1  ; call slot[2] (args: 0, rets: 1)
+  [0016] L0799  TSETS      2   1   6  ; .catchProgress
+  [0017] L0799  GGET       2   0   0  ; GetGlobal net
+  [0018] L0800  TGETS      2   2   2  ; .ReadFloat
+  [0019] L0800  CALL       2   2   1  ; call slot[2] (args: 0, rets: 1)
+  [0020] L0800  TSETS      2   1   7  ; .fishPosition
+  [0021] L0800  GGET       2   0   0  ; GetGlobal net
+  [0022] L0801  TGETS      2   2   2  ; .ReadFloat
+  [0023] L0801  CALL       2   2   1  ; call slot[2] (args: 0, rets: 1)
+  [0024] L0801  TSETS      2   1   8  ; .fishVelocity
+  [0025] L0801  GGET       2   0   0  ; GetGlobal net
+  [0026] L0802  TGETS      2   2   2  ; .ReadFloat
+  [0027] L0802  CALL       2   2   1  ; call slot[2] (args: 0, rets: 1)
+  [0028] L0802  TSETS      2   1   9  ; .fishDepth
+  [0029] L0802  GGET       2   0   0  ; GetGlobal net
+  [0030] L0803  TGETS      2   2   2  ; .ReadFloat
+  [0031] L0803  CALL       2   2   1  ; call slot[2] (args: 0, rets: 1)
+  [0032] L0803  TSETS      2   1  10  ; .fishEnergy
+  [0033] L0803  GGET       2   0   0  ; GetGlobal net
+  [0034] L0804  TGETS      2   2   2  ; .ReadFloat
+  [0035] L0804  CALL       2   2   1  ; call slot[2] (args: 0, rets: 1)
+  [0036] L0804  TSETS      2   1  11  ; .pullStrength
+  [0037] L0804  GGET       2   0   0  ; GetGlobal net
+  [0038] L0805  TGETS      2   2   2  ; .ReadFloat
+  [0039] L0805  CALL       2   2   1  ; call slot[2] (args: 0, rets: 1)
+  [0040] L0805  TSETS      2   1  12  ; .zonePhase
+  [0041] L0805  GGET       2   0   0  ; GetGlobal net
+  [0042] L0806  TGETS      2   2   2  ; .ReadFloat
+  [0043] L0806  CALL       2   2   1  ; call slot[2] (args: 0, rets: 1)
+  [0044] L0806  TSETS      2   1  13  ; .speedMod
+  [0045] L0806  UGET       2   0   0  ; upval: PATTERN_NAMES
+  [0046] L0807  GGET       3   0   0  ; GetGlobal net
+  [0047] L0807  TGETS      3   3   1  ; .ReadUInt
+  [0048] L0807  KSHORT     5   0   3  ; int: 3
+  [0049] L0807  CALL       3   2   2  ; call slot[3] (args: 1, rets: 1)
+  [0050] L0807  TGETV      2   2   3
+  [0051] L0807  IST        0   0   2
+  [0052] L0807  JMP        3 128   1  ; => jump to [0054]
+  [0053] L0807  KSTR       2   0  14  ; "steady"
+  [0054] L0807  TSETS      2   1  15  ; .pattern
+  [0055] L0807  GGET       2   0   0  ; GetGlobal net
+  [0056] L0808  TGETS      2   2  16  ; .ReadBool
+  [0057] L0808  CALL       2   2   1  ; call slot[2] (args: 0, rets: 1)
+  [0058] L0808  ISF        0   0   2
+  [0059] L0808  JMP        3 128   2  ; => jump to [0062]
+  [0060] L0808  KSHORT     2   0   1  ; int: 1
+  [0061] L0808  JMP        3 128   1  ; => jump to [0063]
+  [0062] L0808  KSHORT     2 255 255  ; int: -1
+  [0063] L0808  TSETS      2   1  17  ; .fishDirection
+  [0064] L0808  GGET       2   0   0  ; GetGlobal net
+  [0065] L0809  TGETS      2   2  16  ; .ReadBool
+  [0066] L0809  CALL       2   2   1  ; call slot[2] (args: 0, rets: 1)
+  [0067] L0809  ISF        0   0   2
+  [0068] L0809  JMP        3 128   2  ; => jump to [0071]
+  [0069] L0809  KSHORT     2   0   1  ; int: 1
+  [0070] L0809  JMP        3 128   1  ; => jump to [0072]
+  [0071] L0809  KSHORT     2 255 255  ; int: -1
+  [0072] L0809  TSETS      2   1  18  ; .pullDirection
+  [0073] L0809  UGET       2   0   1  ; upval: activeState
+  [0074] L0812  ISF        0   0   2
+  [0075] L0813  JMP        3 128   8  ; => jump to [0084]
+  [0076] L0813  GGET       3   0  19  ; GetGlobal IsValid
+  [0077] L0813  UGET       5   0   2  ; upval: activeFrame
+  [0078] L0813  CALL       3   2   2  ; call slot[3] (args: 1, rets: 1)
+  [0079] L0813  ISF        0   0   3
+  [0080] L0813  JMP        3 128   3  ; => jump to [0084]
+  [0081] L0813  TGETS      3   2  20  ; .gameOver
+  [0082] L0813  ISF        0   0   3
+  [0083] L0813  JMP        4 128   1  ; => jump to [0085]
+  [0084] L0813  RET0       0   0   1
+  [0085] L0813  GGET       3   0  21  ; GetGlobal CurTime
+  [0086] L0815  CALL       3   2   1  ; call slot[3] (args: 0, rets: 1)
+  [0087] L0815  TGETS      4   2  22  ; .acceptedAt
+  [0088] L0815  IST        0   0   4
+  [0089] L0815  JMP        5 128   1  ; => jump to [0091]
+  [0090] L0815  TGETS      4   2  23  ; .openedAt
+  [0091] L0815  SUBVV      3   3   4
+  [0092] L0815  KNUM       4   0   0  ; num: 0.5
+  [0093] L0815  ISLT       4   0   3
+  [0094] L0815  JMP        3 128   2  ; => jump to [0097]
+  [0095] L0815  KPRI       3   0   1
+  [0096] L0815  JMP        4 128   1  ; => jump to [0098]
+  [0097] L0815  KPRI       3   0   2
+  [0098] L0815  IST        0   0   3
+  [0099] L0816  JMP        4 128  13  ; => jump to [0113]
+  [0100] L0816  TGETS      4   2  24  ; .lastStamp
+  [0101] L0816  ISF        0   0   4
+  [0102] L0816  JMP        5 128  10  ; => jump to [0113]
+  [0103] L0816  TGETS      4   2  24  ; .lastStamp
+  [0104] L0816  ISEQV      0   0   4
+  [0105] L0816  JMP        4 128   7  ; => jump to [0113]
+  [0106] L0816  TGETS      4   2  24  ; .lastStamp
+  [0107] L0816  SUBVV      4   0   4
+  [0108] L0816  MODVN      4   4   1
+  [0109] L0816  KNUM       5   0   2  ; num: 32768
+  [0110] L0816  ISGT       5   0   4
+  [0111] L0816  JMP        4 128   1  ; => jump to [0113]
+  [0112] L0816  RET0       0   0   1
+  [0113] L0816  UGET       4   0   3  ; upval: Reconcile
+  [0114] L0818  MOV        6   0   2
+  [0115] L0818  UGET       7   0   4  ; upval: activeHist
+  [0116] L0818  MOV        8   0   0
+  [0117] L0818  MOV        9   0   1
+  [0118] L0818  MOV       10   0   3
+  [0119] L0818  CALL       4   2   6  ; call slot[4] (args: 5, rets: 1)
+  [0120] L0818  ISF        0   0   4
+  [0121] L0818  JMP        5 128   4  ; => jump to [0126]
+  [0122] L0818  TSETS      0   2  24  ; .lastStamp
+  [0123] L0819  GGET       4   0  21  ; GetGlobal CurTime
+  [0124] L0820  CALL       4   2   1  ; call slot[4] (args: 0, rets: 1)
+  [0125] L0820  TSETS      4   2  22  ; .acceptedAt
+  [0126] L0820  RET0       0   0   1
+Name: net.Receive: fishing:mgend
+LuaJIT Chunk: @addons/mutiny/lua/fishing/ui/minigame.lua
+Prototypes:   4 (including nested closures)
+
+--- [NESTED CLOSURE #1]  ---
+Lines in code:  849 - 851 (total 2 lines)
+Arguments:      0 (Vararg: NO)
+Stack size:     3 slots
+Upvalues count: 2
+
+--- RECONSTRUCTED PSEUDOCODE ---
+function()
+    goto loc_0012
+    goto loc_0012
+    gs.CreateBubble()
+    return
+end
+
+--- DISASSEMBLER ---
+Upvalue list:
+  UV #0: 'frame'           (capture local slot[16386])
+  UV #1: 'gs'               (capture local slot[16385])
+Strings and constants KGC (2):
+  [1] "CreateBubble"
+  [0] "IsValid"
+
+Disassembled bytecode (13 instructions):
+  [0000] L0849  GGET       0   0   0  ; GetGlobal IsValid
+  [0001] L0850  UGET       2   0   0  ; upval: frame
+  [0002] L0850  CALL       0   2   2  ; call slot[0] (args: 1, rets: 1)
+  [0003] L0850  ISF        0   0   0
+  [0004] L0850  JMP        1 128   7  ; => jump to [0012]
+  [0005] L0850  UGET       0   0   1  ; upval: gs
+  [0006] L0850  TGETS      0   0   1  ; .CreateBubble
+  [0007] L0850  ISF        0   0   0
+  [0008] L0850  JMP        1 128   3  ; => jump to [0012]
+  [0009] L0850  UGET       0   0   1  ; upval: gs
+  [0010] L0850  TGETS      0   0   1  ; .CreateBubble
+  [0011] L0850  CALL       0   1   1  ; call slot[0] (args: 0, rets: 0)
+  [0012] L0850  RET0       0   0   1
+
+--- [NESTED CLOSURE #2]  ---
+Lines in code:  853 - 855 (total 2 lines)
+Arguments:      0 (Vararg: NO)
+Stack size:     3 slots
+Upvalues count: 1
+
+--- RECONSTRUCTED PSEUDOCODE ---
+function()
+    goto loc_0009
+    frame.Remove(R1)
+    return
+end
+
+--- DISASSEMBLER ---
+Upvalue list:
+  UV #0: 'frame'           (capture local slot[16386])
+Strings and constants KGC (2):
+  [1] "Remove"
+  [0] "IsValid"
+
+Disassembled bytecode (10 instructions):
+  [0000] L0853  GGET       0   0   0  ; GetGlobal IsValid
+  [0001] L0854  UGET       2   0   0  ; upval: frame
+  [0002] L0854  CALL       0   2   2  ; call slot[0] (args: 1, rets: 1)
+  [0003] L0854  ISF        0   0   0
+  [0004] L0854  JMP        1 128   4  ; => jump to [0009]
+  [0005] L0854  UGET       0   0   0  ; upval: frame
+  [0006] L0854  MOV        2   0   0
+  [0007] L0854  TGETS      0   0   1  ; .Remove
+  [0008] L0854  CALL       0   1   2  ; call slot[0] (args: 1, rets: 0)
+  [0009] L0854  RET0       0   0   1
+
+--- [NESTED CLOSURE #3]  ---
+Lines in code:  861 - 863 (total 2 lines)
+Arguments:      0 (Vararg: NO)
+Stack size:     3 slots
+Upvalues count: 1
+
+--- RECONSTRUCTED PSEUDOCODE ---
+function()
+    goto loc_0009
+    frame.Remove(R1)
+    return
+end
+
+--- DISASSEMBLER ---
+Upvalue list:
+  UV #0: 'frame'           (capture local slot[16386])
+Strings and constants KGC (2):
+  [1] "Remove"
+  [0] "IsValid"
+
+Disassembled bytecode (10 instructions):
+  [0000] L0861  GGET       0   0   0  ; GetGlobal IsValid
+  [0001] L0862  UGET       2   0   0  ; upval: frame
+  [0002] L0862  CALL       0   2   2  ; call slot[0] (args: 1, rets: 1)
+  [0003] L0862  ISF        0   0   0
+  [0004] L0862  JMP        1 128   4  ; => jump to [0009]
+  [0005] L0862  UGET       0   0   0  ; upval: frame
+  [0006] L0862  MOV        2   0   0
+  [0007] L0862  TGETS      0   0   1  ; .Remove
+  [0008] L0862  CALL       0   1   2  ; call slot[0] (args: 1, rets: 0)
+  [0009] L0862  RET0       0   0   1
+
+--- [TARGET FUNCTION #4] (Main Prototype) ---
+Lines in code:  824 - 865 (total 41 lines)
+Arguments:      0 (Vararg: NO)
+Stack size:     11 slots
+Upvalues count: 3
+
+--- RECONSTRUCTED PSEUDOCODE ---
+function()
+    goto loc_0016
+    goto loc_0016
+    goto loc_0017
+    goto loc_0023
+    activeFrame.Remove(R4)
+    	activeState.gameOver = activeFrame.Remove
+    	activeState.gameOverTime = CurTime()
+    goto loc_0032
+    goto loc_0033
+    	activeState.won = CurTime()
+    goto loc_0075
+    	activeState.catchProgress = 1
+    	activeState.offProgress = 0
+    	activeState.shakeAmount = S(R4)
+    surface.PlaySound(R4)
+    goto loc_0055
+    goto loc_0059
+    surface.PlaySound(R4)
+    timer.Simple(R8, R9)
+    timer.Simple(20, 2)
+    goto loc_0098
+    	activeState.shakeAmount = S(20)
+    surface.PlaySound(20)
+    surface.PlaySound(20)
+    goto loc_0093
+    	activeState.SplashAtFish(20)
+    timer.Simple(20, 1.5)
+    return
+    return
+    return
+end
+
+--- DISASSEMBLER ---
+Upvalue list:
+  UV #0: '	activeState'     (capture local slot[16])
+  UV #1: 'activeFrame'      (capture local slot[15])
+  UV #2: 'S'                (capture local slot[16385])
+Local variables (7):
+  - 'result'          [active in instructions: 0005 -> 0101]
+  - 'gs'              [active in instructions: 0006 -> 0101]
+  - 'frame'           [active in instructions: 0007 -> 0101]
+  - '(for index)'     [active in instructions: 0063 -> 0070]
+  - '(for limit)'     [active in instructions: 0063 -> 0070]
+  - '(for step)'      [active in instructions: 0063 -> 0070]
+  - 'i'               [active in instructions: 0064 -> 0069]
+Strings and constants KGC (26):
+  [25] <child: <nested closure>>
+  [24] "SplashAtFish"
+  [23] "physics/metal/metal_box_break1.wav"
+  [22] "physics/wood/wood_box_break1.wav"
+  [21] <child: <nested closure>>
+  [20] <child: <nested closure>>
+  [19] "Simple"
+  [18] "timer"
+  [17] "garrysmod/save_load1.wav"
+  [16] "legendary"
+  [15] "mythic"
+  [14] "rarity"
+  [13] "garrysmod/content_downloaded.wav"
+  [12] "PlaySound"
+  [11] "surface"
+  [10] "shakeAmount"
+  [9] "offProgress"
+  [8] "catchProgress"
+  [7] "won"
+  [6] "CurTime"
+  [5] "gameOverTime"
+  [4] "Remove"
+  [3] "gameOver"
+  [2] "IsValid"
+  [1] "ReadUInt"
+  [0] "net"
+Numeric constants KNUM (4):
+  [0] 3
+  [1] 1
+  [2] 0.05
+  [3] 1.5
+
+Disassembled bytecode (102 instructions):
+  [0000] L0824  GGET       0   0   0  ; GetGlobal net
+  [0001] L0825  TGETS      0   0   1  ; .ReadUInt
+  [0002] L0825  KSHORT     2   0   2  ; int: 2
+  [0003] L0825  CALL       0   2   2  ; call slot[0] (args: 1, rets: 1)
+  [0004] L0825  UGET       1   0   0  ; upval: 	activeState
+  [0005] L0827  UGET       2   0   1  ; upval: activeFrame
+  [0006] L0828  ISF        0   0   1
+  [0007] L0829  JMP        3 128   8  ; => jump to [0016]
+  [0008] L0829  GGET       3   0   2  ; GetGlobal IsValid
+  [0009] L0829  MOV        5   0   2
+  [0010] L0829  CALL       3   2   2  ; call slot[3] (args: 1, rets: 1)
+  [0011] L0829  ISF        0   0   3
+  [0012] L0829  JMP        3 128   3  ; => jump to [0016]
+  [0013] L0829  TGETS      3   1   3  ; .gameOver
+  [0014] L0829  ISF        0   0   3
+  [0015] L0829  JMP        4 128   1  ; => jump to [0017]
+  [0016] L0829  UCLO       0 128  83
+  [0017] L0829  ISNEN      0   0   0
+  [0018] L0831  JMP        3 128   4  ; => jump to [0023]
+  [0019] L0831  MOV        5   0   2
+  [0020] L0832  TGETS      3   2   4  ; .Remove
+  [0021] L0832  CALL       3   1   2  ; call slot[3] (args: 1, rets: 0)
+  [0022] L0832  UCLO       0 128  78
+  [0023] L0833  KPRI       3   0   2
+  [0024] L0836  TSETS      3   1   3  ; .gameOver
+  [0025] L0836  GGET       3   0   6  ; GetGlobal CurTime
+  [0026] L0837  CALL       3   2   1  ; call slot[3] (args: 0, rets: 1)
+  [0027] L0837  TSETS      3   1   5  ; .gameOverTime
+  [0028] L0837  ISEQN      0   0   1
+  [0029] L0838  JMP        3 128   2  ; => jump to [0032]
+  [0030] L0838  KPRI       3   0   1
+  [0031] L0838  JMP        4 128   1  ; => jump to [0033]
+  [0032] L0838  KPRI       3   0   2
+  [0033] L0838  TSETS      3   1   7  ; .won
+  [0034] L0838  TGETS      3   1   7  ; .won
+  [0035] L0840  ISF        0   0   3
+  [0036] L0840  JMP        4 128  38  ; => jump to [0075]
+  [0037] L0840  KSHORT     3   0   1  ; int: 1
+  [0038] L0841  TSETS      3   1   8  ; .catchProgress
+  [0039] L0841  KSHORT     3   0   0  ; int: 0
+  [0040] L0842  TSETS      3   1   9  ; .offProgress
+  [0041] L0842  UGET       3   0   2  ; upval: S
+  [0042] L0843  KSHORT     5   0  15  ; int: 15
+  [0043] L0843  CALL       3   2   2  ; call slot[3] (args: 1, rets: 1)
+  [0044] L0843  TSETS      3   1  10  ; .shakeAmount
+  [0045] L0843  GGET       3   0  11  ; GetGlobal surface
+  [0046] L0844  TGETS      3   3  12  ; .PlaySound
+  [0047] L0844  KSTR       5   0  13  ; "garrysmod/content_downloaded.wav"
+  [0048] L0844  CALL       3   1   2  ; call slot[3] (args: 1, rets: 0)
+  [0049] L0844  TGETS      3   1  14  ; .rarity
+  [0050] L0845  ISEQS      3   0  15
+  [0051] L0845  JMP        3 128   3  ; => jump to [0055]
+  [0052] L0845  TGETS      3   1  14  ; .rarity
+  [0053] L0845  ISNES      3   0  16
+  [0054] L0845  JMP        3 128   4  ; => jump to [0059]
+  [0055] L0845  GGET       3   0  11  ; GetGlobal surface
+  [0056] L0846  TGETS      3   3  12  ; .PlaySound
+  [0057] L0846  KSTR       5   0  17  ; "garrysmod/save_load1.wav"
+  [0058] L0846  CALL       3   1   2  ; call slot[3] (args: 1, rets: 0)
+  [0059] L0846  KSHORT     3   0   1  ; int: 1
+  [0060] L0848  KSHORT     4   0  20  ; int: 20
+  [0061] L0848  KSHORT     5   0   1  ; int: 1
+  [0062] L0848  FORI       3 128   6  ; => jump to [0069]
+  [0063] L0848  GGET       7   0  18  ; GetGlobal timer
+  [0064] L0849  TGETS      7   7  19  ; .Simple
+  [0065] L0849  MULVN      9   6   2
+  [0066] L0849  FNEW      10   0  20
+  [0067] L0851  CALL       7   1   3  ; call slot[7] (args: 2, rets: 0)
+  [0068] L0849  FORL       3 127 250  ; => jump to [0063]
+  [0069] L0848  GGET       3   0  18  ; GetGlobal timer
+  [0070] L0853  TGETS      3   3  19  ; .Simple
+  [0071] L0853  KSHORT     5   0   2  ; int: 2
+  [0072] L0853  FNEW       6   0  21
+  [0073] L0855  CALL       3   1   3  ; call slot[3] (args: 2, rets: 0)
+  [0074] L0853  JMP        3 128  23  ; => jump to [0098]
+  [0075] L0855  UGET       3   0   2  ; upval: S
+  [0076] L0857  KSHORT     5   0  20  ; int: 20
+  [0077] L0857  CALL       3   2   2  ; call slot[3] (args: 1, rets: 1)
+  [0078] L0857  TSETS      3   1  10  ; .shakeAmount
+  [0079] L0857  GGET       3   0  11  ; GetGlobal surface
+  [0080] L0858  TGETS      3   3  12  ; .PlaySound
+  [0081] L0858  KSTR       5   0  22  ; "physics/wood/wood_box_break1.wav"
+  [0082] L0858  CALL       3   1   2  ; call slot[3] (args: 1, rets: 0)
+  [0083] L0858  GGET       3   0  11  ; GetGlobal surface
+  [0084] L0859  TGETS      3   3  12  ; .PlaySound
+  [0085] L0859  KSTR       5   0  23  ; "physics/metal/metal_box_break1.wav"
+  [0086] L0859  CALL       3   1   2  ; call slot[3] (args: 1, rets: 0)
+  [0087] L0859  TGETS      3   1  24  ; .SplashAtFish
+  [0088] L0860  ISF        0   0   3
+  [0089] L0860  JMP        4 128   3  ; => jump to [0093]
+  [0090] L0860  TGETS      3   1  24  ; .SplashAtFish
+  [0091] L0860  KSHORT     5   0  30  ; int: 30
+  [0092] L0860  CALL       3   1   2  ; call slot[3] (args: 1, rets: 0)
+  [0093] L0860  GGET       3   0  18  ; GetGlobal timer
+  [0094] L0861  TGETS      3   3  19  ; .Simple
+  [0095] L0861  KNUM       5   0   3  ; num: 1.5
+  [0096] L0861  FNEW       6   0  25
+  [0097] L0863  CALL       3   1   3  ; call slot[3] (args: 2, rets: 0)
+  [0098] L0861  UCLO       0 128   0
+  [0099] L0865  RET0       0   0   1
+  [0100] L0865  RET0       0   0   1
+  [0101] L0829  RET0       0   0   1
+Name: net.Receive: fishing:startminigame
+LuaJIT Chunk: @addons/mutiny/lua/fishing/ui/minigame.lua
+Prototypes:   1 (including nested closures)
+
+--- [TARGET FUNCTION #1] (Main Prototype) ---
+Lines in code:  783 - 792 (total 9 lines)
+Arguments:      0 (Vararg: NO)
+Stack size:     14 slots
+Upvalues count: 1
+
+--- RECONSTRUCTED PSEUDOCODE ---
+function()
+    	StartMinigame(R7, net.ReadString(), net.ReadString(), net.ReadString(), net.ReadBool(), net.ReadUInt(R5))
+    return
+end
+
+--- DISASSEMBLER ---
+Upvalue list:
+  UV #0: '	StartMinigame'   (capture local slot[16406])
+Local variables (6):
+  - 'fishName'        [active in instructions: 0004 -> 0029]
+  - 'fishRarity'      [active in instructions: 0007 -> 0029]
+  - 'baitType'        [active in instructions: 0010 -> 0029]
+  - 'isCOTD'          [active in instructions: 0013 -> 0029]
+  - 'cotdDay'         [active in instructions: 0017 -> 0029]
+  - 'zonePhase'       [active in instructions: 0020 -> 0029]
+Strings and constants KGC (5):
+  [4] "ReadFloat"
+  [3] "ReadUInt"
+  [2] "ReadBool"
+  [1] "ReadString"
+  [0] "net"
+
+Disassembled bytecode (28 instructions):
+  [0000] L0783  GGET       0   0   0  ; GetGlobal net
+  [0001] L0784  TGETS      0   0   1  ; .ReadString
+  [0002] L0784  CALL       0   2   1  ; call slot[0] (args: 0, rets: 1)
+  [0003] L0784  GGET       1   0   0  ; GetGlobal net
+  [0004] L0785  TGETS      1   1   1  ; .ReadString
+  [0005] L0785  CALL       1   2   1  ; call slot[1] (args: 0, rets: 1)
+  [0006] L0785  GGET       2   0   0  ; GetGlobal net
+  [0007] L0786  TGETS      2   2   1  ; .ReadString
+  [0008] L0786  CALL       2   2   1  ; call slot[2] (args: 0, rets: 1)
+  [0009] L0786  GGET       3   0   0  ; GetGlobal net
+  [0010] L0787  TGETS      3   3   2  ; .ReadBool
+  [0011] L0787  CALL       3   2   1  ; call slot[3] (args: 0, rets: 1)
+  [0012] L0787  GGET       4   0   0  ; GetGlobal net
+  [0013] L0788  TGETS      4   4   3  ; .ReadUInt
+  [0014] L0788  KSHORT     6   0   8  ; int: 8
+  [0015] L0788  CALL       4   2   2  ; call slot[4] (args: 1, rets: 1)
+  [0016] L0788  GGET       5   0   0  ; GetGlobal net
+  [0017] L0789  TGETS      5   5   4  ; .ReadFloat
+  [0018] L0789  CALL       5   2   1  ; call slot[5] (args: 0, rets: 1)
+  [0019] L0789  UGET       6   0   0  ; upval: 	StartMinigame
+  [0020] L0791  MOV        8   0   0
+  [0021] L0791  MOV        9   0   1
+  [0022] L0791  MOV       10   0   2
+  [0023] L0791  MOV       11   0   3
+  [0024] L0791  MOV       12   0   4
+  [0025] L0791  MOV       13   0   5
+  [0026] L0791  CALL       6   1   7  ; call slot[6] (args: 6, rets: 0)
+  [0027] L0791  RET0       0   0   1
+
